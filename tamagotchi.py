@@ -15,6 +15,14 @@ class asciicada:
         self.happy=50
         self.nrg = 50
         self.blinking = False
+        self.cooldwon=False
+
+    def cooling(self):
+        self.cooldwon=True
+        app.after(5000, self.coolingrestart)
+    def coolingrestart(self):
+        self.cooldwon=False
+
 
     def cicadacli(self):
       with open("assetsicada/cicada_normal.txt", "r", encoding="utf-8") as file:
@@ -83,9 +91,13 @@ class asciicada:
         cicada.configure(state='disabled')
         app.after(1000, self.blink)
 
-    def pets(self):
-        self.pet()
-
+    def pets(self):  #button handler, while pet is the game mechanic
+        if not self.cooldwon:
+            self.pet()
+            print(self.happy)
+            self.cooling()
+        else:
+            print("cooling")
 guigui = asciicada()
 
 #ui  stuff now
