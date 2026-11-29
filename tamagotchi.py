@@ -19,7 +19,7 @@ class asciicada:
 
     def cooling(self):
         self.cooldwon=True
-        app.after(5000, self.coolingrestart)
+        app.after(10000, self.coolingrestart)
     def coolingrestart(self):
         self.cooldwon=False
 
@@ -108,7 +108,11 @@ class asciicada:
         cicada.delete("1.0","end")
         cicada.insert("1.0",self.cicadahappy())
         cicada.configure(state='disabled')
-        app.after(3000,self.normal)
+        app.after(3000,self.blinkingfalse)
+
+    def blinkingfalse(self):
+        self.blinking=False
+        self.normal()
 
     def pets(self):  #button handler, while pet is the game mechanic
         if not self.cooldwon:
@@ -133,5 +137,5 @@ cicada.configure(state='disabled')
 pets=tk.Button(app,text="pet him.", command=guigui.pets,bg="#B6CFB9",fg="#0F380F", font=("Lucida Console", 15))
 pets.place(relx=0.2,y=420,anchor="center")
 
-app.after(3000, guigui.blink) #blinking start!
+app.after(500, guigui.blink) #blinking start!
 app.mainloop()  
