@@ -44,6 +44,13 @@ class asciicada:
             padding = (65 - max(len(line) for line in lines)) // 2
             return "\n".join(" " * padding + line for line in lines)
 
+    def cicadahappy(self):
+        with open("assetsicada/cicada_happylove.txt","r", encoding="utf-8") as hearts:
+            happy1 = hearts.read()
+            lines = happy1.splitlines()
+            padding = (65 - max(len(line) for line in open("assetsicada/cicada_normal.txt", encoding="utf-8").read().splitlines())) // 2
+            return "\n".join(" " * padding+ line for line in lines)
+
             
     def feed(self):
         self.hunger = max(0, self.hunger - 10)
@@ -78,6 +85,8 @@ class asciicada:
 
 
     def blink(self):
+        if self.blinking:
+            return
         cicada.configure(state='normal')
         cicada.delete("1.0", "end")
         cicada.insert("1.0", self.cicadablinksocute())
@@ -85,16 +94,26 @@ class asciicada:
         app.after(700, self.normal)
 
     def normal(self):
+        if self.blinking:
+            return
         cicada.configure(state = 'normal')
         cicada.delete("1.0", "end")
         cicada.insert("1.0", self.cicadagui())
         cicada.configure(state='disabled')
         app.after(1000, self.blink)
 
+    def happyscicada(self):
+        self.blinking=True
+        cicada.configure(state='normal')
+        cicada.delete("1.0","end")
+        cicada.insert("1.0",self.cicadahappy())
+        cicada.configure(state='disabled')
+        app.after(3000,self.normal)
+
     def pets(self):  #button handler, while pet is the game mechanic
         if not self.cooldwon:
             self.pet()
-            print(self.happy)
+            self.happyscicada()
             self.cooling()
 guigui = asciicada()
 
