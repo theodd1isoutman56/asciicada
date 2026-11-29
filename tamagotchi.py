@@ -96,8 +96,6 @@ class asciicada:
             self.pet()
             print(self.happy)
             self.cooling()
-        else:
-            print("cooling")
 guigui = asciicada()
 
 #ui  stuff now
