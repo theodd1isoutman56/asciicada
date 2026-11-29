@@ -92,12 +92,13 @@ app = tk.Tk()
 app.title('you and the cicada. the cicada and you')
 app.geometry('600x500')
 app.resizable(False, False)
-app.configure(bg='light gray')
-cicada = tk.Text(app, font=("Lucida Console", 9), bg = "light gray", fg='black', relief='flat', borderwidth=0,wrap='none', width=65, height=27, padx=0, pady=0)
-
+app.configure(bg="#CDDACC")
+border = tk.Frame(app,bg="#0F380F", padx=3,pady=3)
+cicada = tk.Text(border, font=("Lucida Console", 9), bg = "#B6CFB9", fg='#0F380F', relief='flat', borderwidth=0,wrap='none', width=65, height=27, padx=0, pady=0) 
+cicada.pack()
+border.place(relx=0.5, y=10, anchor="n")
 cicada.insert("1.0", guigui.cicadagui())
 cicada.configure(state='disabled')
 
-cicada.place(relx=0.5, y=10, anchor='n')
-app.after(3000, guigui.blink) #blinking start! [haha get it like dating start] ##ok ill let myself out now
-app.mainloop()
+app.after(3000, guigui.blink) #blinking start!
+app.mainloop()  
