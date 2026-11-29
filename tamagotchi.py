@@ -4,7 +4,7 @@ import time
 import textwrap
 import sys
 from pathlib import Path
-
+from tkextrafont import Font
 
 
 class asciicada:
@@ -83,6 +83,8 @@ class asciicada:
         cicada.configure(state='disabled')
         app.after(1000, self.blink)
 
+    def pets(self):
+        self.pet()
 
 guigui = asciicada()
 
@@ -93,12 +95,14 @@ app.title('you and the cicada. the cicada and you')
 app.geometry('600x500')
 app.resizable(False, False)
 app.configure(bg="#CDDACC")
-border = tk.Frame(app,bg="#0F380F", padx=3,pady=3)
+border = tk.Frame(app,bg="#0F380F", padx=3,pady=3) 
 cicada = tk.Text(border, font=("Lucida Console", 9), bg = "#B6CFB9", fg='#0F380F', relief='flat', borderwidth=0,wrap='none', width=65, height=27, padx=0, pady=0) 
 cicada.pack()
 border.place(relx=0.5, y=10, anchor="n")
 cicada.insert("1.0", guigui.cicadagui())
 cicada.configure(state='disabled')
+pets=tk.Button(app,text="pet him.", command=guigui.pets,bg="#B6CFB9",fg="#0F380F", font=("Lucida Console", 15))
+pets.place(relx=0.2,y=420,anchor="center")
 
 app.after(3000, guigui.blink) #blinking start!
 app.mainloop()  
